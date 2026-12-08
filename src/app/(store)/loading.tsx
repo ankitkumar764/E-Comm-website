@@ -1,0 +1,1 @@
+export default function StoreLoading() { return <div className="mx-auto max-w-7xl px-4 py-12"><div className="h-8 w-48 animate-pulse rounded bg-slate-200" /><div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">{[1,2,3,4].map((n)=><div key={n} className="h-64 animate-pulse rounded-xl bg-slate-200" />)}</div></div>; }
