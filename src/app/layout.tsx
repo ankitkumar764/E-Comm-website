@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900">
+      <body className="min-h-screen bg-neutral-50 text-neutral-950">
         <Navbar />
         <CartSync />
         <main className="min-h-[70vh]">{children}</main>

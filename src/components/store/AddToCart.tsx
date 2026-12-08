@@ -17,7 +17,7 @@ export default function AddToCart({ product }: { product: { _id: string; name: s
       <select id="quantity" value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} className="rounded-lg border px-3 py-2">
         {Array.from({ length: Math.min(availableStock, 10) }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
       </select>
-      <button disabled={availableStock < 1 || ((product.variants?.length ?? 0) > 0 && !variant)} onClick={() => addItem({ productId: String(product._id), name: product.name, price, image: product.images?.[0] ?? "", variant, quantity, stock: availableStock })} className="rounded-lg bg-indigo-600 px-5 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
+      <button disabled={availableStock < 1 || ((product.variants?.length ?? 0) > 0 && !variant)} onClick={() => addItem({ productId: String(product._id), name: product.name, price, image: product.images?.[0] ?? "", variant, quantity, stock: availableStock })} className="rounded-full bg-neutral-950 px-6 py-3 font-bold text-white disabled:cursor-not-allowed disabled:bg-neutral-300">
         {availableStock < 1 ? "Out of stock" : "Add to cart"}
       </button>
     </div>

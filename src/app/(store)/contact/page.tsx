@@ -1,1 +1,3 @@
-export default function ContactPage() { return <div className="mx-auto max-w-3xl px-4 py-12"><h1 className="text-3xl font-bold">Contact us</h1><p className="mt-4 text-slate-600">Email support@nexcart.example for help with your order.</p></div>; }
+export default function ContactPage() {
+  return <div className="mx-auto max-w-3xl px-5 py-16 lg:px-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-400">Support</p><h1 className="mt-3 text-5xl font-semibold tracking-tight">Contact us</h1><div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-7"><p className="text-neutral-600">For order and account support, email:</p><p className="mt-3 text-xl font-semibold">support@nexcart.example</p></div></div>;
+}

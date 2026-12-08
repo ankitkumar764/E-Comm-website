@@ -6,30 +6,29 @@ import LogoutButton from "@/components/store/LogoutButton";
 export default async function Navbar() {
   const session = await auth();
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl text-indigo-700">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-indigo-600 text-white">N</span>
-          NexCart
+    <header className="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/95 backdrop-blur-xl">
+      <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 lg:px-8">
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-neutral-950 text-sm font-bold text-white transition-transform group-hover:-rotate-6">N</span>
+          <span className="text-xl font-bold tracking-tight text-neutral-950">NexCart</span>
         </Link>
-        <div className="hidden items-center gap-6 md:flex">
-          <Link className="hover:text-indigo-600" href="/products">Products</Link>
-          <Link className="hover:text-indigo-600" href="/categories">Categories</Link>
-          <Link className="hover:text-indigo-600" href="/about">About</Link>
+        <div className="hidden items-center gap-8 text-sm font-medium text-neutral-600 md:flex">
+          <Link className="transition hover:text-neutral-950" href="/products">Shop</Link>
+          <Link className="transition hover:text-neutral-950" href="/categories">Collections</Link>
+          <Link className="transition hover:text-neutral-950" href="/about">About</Link>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 text-sm">
           <CartBadge />
           {session?.user ? (
             <>
-              <Link href="/wishlist" className="text-sm">Wishlist</Link>
-              <Link href="/orders" className="text-sm">Orders</Link>
-              {session.user.role === "ADMIN" && <Link href="/admin" className="rounded-lg bg-slate-900 px-3 py-2 text-sm text-white">Admin</Link>}
+              <Link className="hidden rounded-full px-3 py-2 font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-950 sm:block" href="/orders">Orders</Link>
+              {session.user.role === "ADMIN" && <Link className="hidden rounded-full bg-neutral-950 px-4 py-2.5 font-semibold text-white sm:block" href="/admin">Admin</Link>}
               <LogoutButton />
             </>
           ) : (
             <>
-              <Link href="/login" className="text-sm font-semibold">Login</Link>
-              <Link href="/register" className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">Register</Link>
+              <Link className="hidden px-3 py-2 font-semibold text-neutral-700 sm:block" href="/login">Login</Link>
+              <Link className="rounded-full bg-neutral-950 px-4 py-2.5 font-semibold text-white shadow-sm transition hover:bg-neutral-800" href="/register">Register</Link>
             </>
           )}
         </div>

@@ -1,1 +1,3 @@
-export default function TermsPage() { return <div className="mx-auto max-w-3xl px-4 py-12"><h1 className="text-3xl font-bold">Terms</h1><p className="mt-4 text-slate-600">Use this project responsibly and review all order and return terms before purchase.</p></div>; }
+export default function TermsPage() {
+  return <div className="mx-auto max-w-3xl px-5 py-16 lg:px-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-400">Legal</p><h1 className="mt-3 text-5xl font-semibold tracking-tight">Terms</h1><p className="mt-7 text-lg leading-8 text-neutral-600">Use NexCart responsibly. Orders, returns and account activity are subject to the status rules and policies displayed within the application.</p></div>;
+}
